@@ -1,0 +1,23 @@
+{
+  "code": "smart_clinic_us.appointment_intake_packet",
+  "title": "Appointment Intake Packet",
+  "type": "clinic_operations_template",
+  "locale": "en-US",
+  "audience": "front_desk_and_patient",
+  "formats": [
+    "pdf",
+    "docx"
+  ],
+  "workflow": "appointment_prep_and_intake_packets",
+  "placeholders": [
+    "patient.display_name",
+    "appointment.date_time",
+    "appointment.visit_type",
+    "clinic.front_desk_owner",
+    "intake.missing_forms",
+    "intake.consent_status",
+    "document_readiness.status"
+  ],
+  "body_markdown": "Appointment intake packet for %%patient.display_name%% before %%appointment.date_time%%. Front-desk owner: %%clinic.front_desk_owner%%. Missing forms: %%intake.missing_forms%%. Consent status: %%intake.consent_status%%.",
+  "safety_note": "Operational readiness template only. It does not diagnose, prescribe, triage, or replace EHR/clinical records."
+}

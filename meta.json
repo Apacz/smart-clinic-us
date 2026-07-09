@@ -1,0 +1,43 @@
+{
+  "id": "smart-clinic-us",
+  "key": "smart-clinic-us",
+  "name": "Smart Clinic US Market Pack",
+  "version": "0.1.0",
+  "type": "regional_solution_pack",
+  "entry": "manifest.json",
+  "solution": "smart-clinic-us",
+  "basePackage": "smart-clinic",
+  "description": "U.S. clinic operations overlay for the Smart Clinic core pack. It localizes positioning and conversion paths while inheriting the core Smart Clinic app shell and safety boundary.",
+  "tags": [
+    "clinic",
+    "healthcare",
+    "us",
+    "regional-overlay",
+    "smart-clinic"
+  ],
+  "dependencies": [
+    "smart-clinic"
+  ],
+  "region": {
+    "country": "US",
+    "locale": "en-US"
+  },
+  "visibility": "campaign_ready_hidden",
+  "marketplace_status": "direct_campaign_only",
+  "public_marketplace_allowed": false,
+  "files": [
+    "manifest.json",
+    "meta.json",
+    "README.md",
+    "documents/templates/appointment_intake_packet.json",
+    "documents/templates/doctor_reviewed_follow_up.json",
+    "integrations/ehr_boundary_handoff.json"
+  ],
+  "documentTemplates": [
+    "documents/templates/appointment_intake_packet.json",
+    "documents/templates/doctor_reviewed_follow_up.json"
+  ],
+  "integrations": [
+    "integrations/ehr_boundary_handoff.json"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "packageName": "smart-clinic-us",
+  "displayName": "Smart Clinic US Market Pack",
+  "version": "0.1.0",
+  "scope": "regional_solution_pack",
+  "description": "U.S. market overlay for the Smart Clinic core pack with appointment prep, intake packet, staff review queue, and doctor-reviewed follow-up positioning.",
+  "dependsOn": [
+    "smart-clinic"
+  ],
+  "minimumModuleRequirements": [
+    "CRM",
+    "Calendar",
+    "Documents",
+    "Finance",
+    "BPM"
+  ],
+  "maturity": "market_overlay_seed",
+  "region": {
+    "country": "US",
+    "locale": "en-US",
+    "notes": "U.S. clinic operations positioning only; no HIPAA, EHR certification, diagnosis, prescribing, autonomous triage, or treatment claims are enabled by this overlay."
+  },
+  "basePackage": "smart-clinic",
+  "storeMetadata": {
+    "storeTitle": "Smart Clinic US Market Pack",
+    "storeSummary": "U.S. clinic operations overlay for appointment readiness, intake packets, document readiness, staff review queues, and doctor-reviewed follow-up.",
+    "solutionSlug": "smart-clinic-us",
+    "jurisdictionScope": "US",
+    "subscriptionRelation": "Requires and extends the Smart Clinic core pack.",
+    "includedCapabilities": [
+      "appointment_prep_and_intake_packets",
+      "visit_readiness_queue",
+      "staff_review_queue",
+      "doctor_reviewed_follow_up",
+      "document_readiness",
+      "medical_safety_boundary",
+      "us_intake_packet_template",
+      "us_doctor_reviewed_follow_up_template",
+      "ehr_boundary_handoff_preview"
+    ],
+    "readinessChecks": [
+      "clinic_owner_or_operations_owner_confirmed",
+      "privacy_and_consent_policy_reviewed",
+      "ehr_system_of_record_boundary_confirmed",
+      "human_clinical_review_confirmed"
+    ]
+  },
+  "conversion": {
+    "primaryCta": "Request Smart Clinic Pilot",
+    "secondaryCta": "Map Appointment + Intake Workflow",
+    "contactIntent": "request_smart_clinic_pilot",
+    "market": "us"
+  },
+  "safety": {
+    "clinicalDecisionBoundary": "No diagnosis, prescribing, autonomous triage, autonomous treatment recommendation, or replacement of EHR/clinical systems of record.",
+    "humanReviewRequired": true
+  },
+  "exports": {
+    "documentTemplates": [
+      "documents/templates/appointment_intake_packet.json",
+      "documents/templates/doctor_reviewed_follow_up.json"
+    ],
+    "integrations": [
+      "integrations/ehr_boundary_handoff.json"
+    ]
+  },
+  "files": [
+    "manifest.json",
+    "meta.json",
+    "README.md",
+    "documents/templates/appointment_intake_packet.json",
+    "documents/templates/doctor_reviewed_follow_up.json",
+    "integrations/ehr_boundary_handoff.json"
+  ]
+}

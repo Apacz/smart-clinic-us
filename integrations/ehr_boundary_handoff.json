@@ -1,0 +1,44 @@
+{
+  "type": "integration",
+  "name": "smart_clinic_us.ehr_boundary_handoff",
+  "description": "Sandbox handoff profile that records where Smart Clinic operations stop and the clinic EHR/system of record remains authoritative.",
+  "mode": "sandbox",
+  "baseUrl": "https://ehr-sandbox.example.invalid",
+  "requirements": [
+    "ehr_vendor_name",
+    "clinic_system_owner",
+    "human_review_owner"
+  ],
+  "scope": [
+    "clinic_operations",
+    "document_readiness",
+    "operational_handoff"
+  ],
+  "events": [
+    "intake_packet_ready_for_ehr_review",
+    "follow_up_ready_for_clinician_review",
+    "document_readiness_handoff_created"
+  ],
+  "hooks": [
+    {
+      "name": "smart_clinic_us.ehr_boundary_preview",
+      "description": "Prepare an operational handoff preview for staff review; does not write to a live EHR.",
+      "hook": "/smart-clinic-us/ehr-boundary/preview",
+      "method": "POST",
+      "needConfig": true,
+      "testable": true,
+      "action": [
+        {
+          "action": "Prepare EHR Boundary Handoff Preview",
+          "type": 0
+        }
+      ]
+    }
+  ],
+  "safety": {
+    "requiresHumanReviewBeforeLive": true,
+    "storesCredentials": false,
+    "sendsLiveExternalRequestsByDefault": false,
+    "notes": "Sandbox-only boundary profile; live EHR writes require separate approval and clinic/vendor validation."
+  }
+}

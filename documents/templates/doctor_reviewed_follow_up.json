@@ -1,0 +1,23 @@
+{
+  "code": "smart_clinic_us.doctor_reviewed_follow_up",
+  "title": "Doctor-Reviewed Follow-Up Task",
+  "type": "clinic_operations_template",
+  "locale": "en-US",
+  "audience": "clinic_staff_and_clinician",
+  "formats": [
+    "pdf",
+    "docx"
+  ],
+  "workflow": "doctor_reviewed_follow_up",
+  "placeholders": [
+    "patient.display_name",
+    "follow_up.reason",
+    "follow_up.owner",
+    "follow_up.due_at",
+    "clinician.reviewer",
+    "clinical_review.status",
+    "operational_handoff.next_action"
+  ],
+  "body_markdown": "Follow-up task for %%patient.display_name%%. Reason: %%follow_up.reason%%. Owner: %%follow_up.owner%%. Clinician reviewer: %%clinician.reviewer%%. Next operational action: %%operational_handoff.next_action%%.",
+  "safety_note": "Follow-up coordination requires clinician review before patient-care action."
+}
